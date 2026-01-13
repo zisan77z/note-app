@@ -1,0 +1,194 @@
+ঠিক আছে 👍
+নিচে তোমার **Notes App project**–এর জন্য **Viva প্রশ্ন–উত্তর (Bangla + সহজ English)** দিলাম। এগুলো মুখস্থ না করে বুঝে বললে খুব ভালো impression পড়বে।
+
+---
+
+## 🔹 1. এই প্রজেক্টটা কী নিয়ে?
+
+**Answer:**
+এটা একটি **Notes Management Web Application**।
+User এখানে note তৈরি, edit, delete এবং search করতে পারে।
+সব data **browser localStorage**–এ save হয়।
+
+---
+
+## 🔹 2. কোন কোন technology ব্যবহার করেছো?
+
+**Answer:**
+
+* **HTML** – structure তৈরির জন্য
+* **CSS** – design এবং layout এর জন্য
+* **JavaScript** – logic, events এবং data handling এর জন্য
+
+---
+
+## 🔹 3. localStorage কী? কেন ব্যবহার করেছো?
+
+**Answer:**
+localStorage হলো browser–এর একটি storage system।
+আমি এটা ব্যবহার করেছি যেন:
+
+* page refresh করলেও notes delete না হয়
+* data permanent থাকে (until user clears it)
+
+---
+
+## 🔹 4. নতুন note কীভাবে তৈরি হয়?
+
+**Answer:**
+Create button ক্লিক করলে:
+
+* একটি new note object তৈরি হয়
+* notes array–এ add হয়
+* তারপর localStorage–এ save হয়
+
+---
+
+## 🔹 5. Event Delegation কেন ব্যবহার করেছো?
+
+**Answer:**
+Sidebar–এ notes dynamically তৈরি হয়।
+তাই parent element–এ event listener দিয়ে child elements handle করেছি।
+এতে performance ভালো হয়।
+
+---
+
+## 🔹 6. Edit feature কীভাবে কাজ করে?
+
+**Answer:**
+Edit button ক্লিক করলে:
+
+* modal open হয়
+* note–এর title এবং tag input–এ show হয়
+* save করলে note update হয় এবং localStorage–এ save হয়
+
+---
+
+## 🔹 7. Delete কীভাবে কাজ করে?
+
+**Answer:**
+Delete button ক্লিক করলে:
+
+* selected note array থেকে remove হয়
+* localStorage update হয়
+* UI re-render হয়
+
+---
+
+## 🔹 8. Search feature কীভাবে কাজ করে?
+
+**Answer:**
+Search input–এ text লিখলে:
+
+* title বা content match করলে note highlight হয়
+* JavaScript `includes()` method ব্যবহার করা হয়েছে
+
+---
+
+## 🔹 9. Active class কেন ব্যবহার করেছো?
+
+**Answer:**
+Active class ব্যবহার করেছি:
+
+* কোন note বর্তমানে select করা আছে সেটা বোঝানোর জন্য
+* UI experience improve করার জন্য
+
+---
+
+## 🔹 10. generateUniqueId কেন দরকার?
+
+**Answer:**
+প্রতিটা note–কে uniquely identify করার জন্য।
+এতে edit এবং delete operation সহজ হয়।
+
+---
+
+## 🔹 11. Arrow function কেন ব্যবহার করেছো?
+
+**Answer:**
+Code short এবং readable করার জন্য।
+এছাড়া modern JavaScript practice।
+
+---
+
+## 🔹 12. এই প্রজেক্টে কী improve করা যায়?
+
+**Answer:**
+
+* Dark / Light mode
+* Note export (PDF / TXT)
+* Cloud storage integration
+
+---
+
+## 🔹 13. সবচেয়ে challenging অংশ কোনটা ছিল?
+
+**Answer:**
+Dynamic notes handle করা এবং
+event delegation implement করা।
+
+---
+
+## 🔹 14. Future scope কী?
+
+**Answer:**
+এই app–টা full stack application এ convert করা যায়
+যেখানে backend এবং database থাকবে।
+
+---
+
+## 🔹 15. তুমি কী শিখেছো এই প্রজেক্ট থেকে?
+
+**Answer:**
+
+* DOM manipulation
+* localStorage usage
+* event handling
+* clean UI design
+
+---
+
+## 🟢 Teacher impressed হওয়ার tip 💡
+
+শেষে বলবে:
+
+> “This project helped me understand real-world JavaScript DOM and data handling.”
+
+---
+
+চাও তো আমি তোমাকে:
+
+* ✔ **PDF Viva Sheet**
+* ✔ **Project description (assignment format)**
+* ✔ **Diagram + flow explanation**
+
+যেটা লাগবে বলো 😄
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

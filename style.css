@@ -1,0 +1,532 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body */
+body {
+  font-family: Verdana, sans-serif;
+  background: #f5f5f5;
+  height: 100vh;
+}
+
+/* App container */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  min-width: 200px;
+  max-width: 400px;
+  background: #2b2b2b;
+  color: #eee;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  resize: horizontal;
+  overflow: auto;
+}
+
+/* Sidebar header */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+  font-size: 1.3rem;
+}
+
+.create-btns {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.folder-create-btn,
+.file-create-btn,
+.create-btn {
+  padding: 6px 4px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.folder-create-btn:hover,
+.file-create-btn:hover,
+.create-btn:hover {
+  background: #444;
+}
+
+/* Notes list */
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.notes-list::-webkit-scrollbar {
+  display: none;
+}
+
+.folder-header,
+.file,
+.note-item {
+  background: #333;
+  padding: 12px 12px 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  position: relative;
+}
+
+.note-item:hover {
+  background: #444;
+}
+
+.note-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.note-title {
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.note-tag {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+/* 3-dot menu */
+.note-menu i {
+  cursor: pointer;
+  padding: 4px;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 24px;
+  right: 0;
+  background: #444;
+  border-radius: 6px;
+  overflow: visible;
+  min-width: 100px;
+  z-index: 10;
+}
+
+.menu-dropdown button {
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.menu-dropdown button:hover {
+  background: #555;
+}
+
+/* Editor */
+/* .editor {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+} */
+/*new code for markdown*/
+.editor {
+  display: flex;
+  flex-direction: row;
+}
+
+.editor textarea {
+  width: 50%;
+  height: 100%;
+}
+
+.editor .preview {
+  width: 50%;
+  padding: 10px;
+  border-left: 1px solid #ccc;
+  overflow-y: auto;
+  height: 100%;
+  background: #f9f9f9;
+}
+
+
+/* .editor textarea {
+  width: 100%;
+  height: 100%;
+  font-size: 1rem;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: none;
+} */
+
+/* SEARCH BOX */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1f232d;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.search-box i {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #eee;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.search-box input::placeholder {
+  color: #777;
+}
+
+
+/* EDIT MODAL */
+.edit-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: #1a1d26;
+  padding: 20px;
+  border-radius: 14px;
+  width: 320px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.edit-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.edit-modal h3 {
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+}
+
+.edit-modal label {
+  display: block;
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+.edit-modal input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  background: #111318;
+  border: 1px solid #222;
+  border-radius: 8px;
+  color: #eee;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel-btn {
+  background: none;
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.save-btn {
+  background: #ff8c00;
+  border: none;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.note-item.active {
+  border: 1px solid #ff8c00;
+  background: #3d3d3d;
+}
+
+
+/* 1️⃣ Folder System (Nested) */
+.folder {
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.folder-header {
+  background: #333;
+  padding: 12px 12px 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  position: relative;
+  font-weight: 600;
+  color: #eee;
+}
+
+.folder-children {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 1px dashed #555;
+  display: none;
+}
+
+.folder-header i {
+  color: #ff8c00;
+}
+
+.folder.expanded>.folder-children {
+  display: block;
+}
+
+.folder.expanded .fa-folder {
+  color: #ffa733;
+}
+
+
+.folder.active>.folder-header,
+.note-item.active {
+  background: #3d3d3d;
+  border-left: 3px solid #ff8c00;
+}
+
+
+/* tolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  /* Responsive & line break */
+  gap: 5px;
+  padding: 5px;
+  border-bottom: 1px solid #ccc;
+  background-color: #f9f9f9;
+}
+
+.toolbar button {
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.toolbar button:hover {
+  background-color: #e0e0e0;
+}
+
+.toolbar select,
+.toolbar input[type="color"] {
+  padding: 4px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+/* Optional: distinguish alignment buttons */
+.toolbar button.align-left,
+.toolbar button.align-center,
+.toolbar button.align-right,
+.toolbar button.align-top,
+.toolbar button.align-middle,
+.toolbar button.align-bottom {
+  font-weight: bold;
+  background-color: #f0f0f0;
+}
+
+.toolbar button.align-left:hover,
+.toolbar button.align-center:hover,
+.toolbar button.align-right:hover,
+.toolbar button.align-top:hover,
+.toolbar button.align-middle:hover,
+.toolbar button.align-bottom:hover {
+  background-color: #dcdcdc;
+}
+
+
+.text-area {
+  display: flex;
+  flex-direction: column;
+  /* toolbar উপরে, editor নিচে */
+  width: 80vw;
+  /* vh এর পরিবর্তে vw ব্যবহার করলে width screen অনুযায়ী responsive হবে */
+  max-width: 900px;
+  /* optional, বড় screen এ খুব বড় না হয় */
+  margin: 20px auto;
+  /* centered */
+  border: 1px solid #ccc;
+}
+
+/* এডিটরের ভেতরের লিস্ট স্টাইল */
+.editor {
+  flex-grow: 1;
+  min-height: 400px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  overflow-y: auto;
+  outline: none;
+  /* নীল বর্ডার রিমুভ করবে */
+  display: block;
+  /* Flex থাকলে কার্সর লাফালাফি করে, তাই block রাখা ভালো */
+  line-height: 1.6;
+  /* পড়ার সুবিধার জন্য */
+  background: white;
+  width: 100%;
+}
+
+.editor.empty::before {
+  content: attr(data-placeholder);
+  color: #aaa;
+  pointer-events: none;
+  position: absolute;
+  top: 4.7rem;
+  left: 21rem;
+}
+
+.editor::-webkit-scrollbar {
+  display: none;
+}
+
+/* লিস্ট আইটেমগুলোর স্টাইল */
+.editor ul,
+.editor ol {
+  padding-left: 30px;
+  margin: 10px 0;
+}
+
+.editor li {
+  margin-bottom: 5px;
+}
+
+.editor>div,
+.editor li {
+  min-height: 24px;
+}
+
+.history {
+  font-size: 12px;
+  display: none;
+  /* position:absolute;  */
+  min-width: 100px;
+  background: rgb(57, 55, 55);
+  border: 1px solid #aa1515;
+  z-index: 10;
+}
+
+.pin,
+.arc {
+  font-size: 12px;
+  padding: 2px;
+}
+
+.pin-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: 25px;
+  width: 33px;
+  gap: 7px;
+}
+
+.archive-header {
+  cursor: pointer;
+  font-weight:600;
+  font-size: 14px;
+  padding: 5px;
+  background: #444;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  margin-top: 10px;
+}
+
+.archive-list {
+  margin-top: 5px;
+  padding-left: 10px;
+  display: none;
+}
+
+.pin-btn.pinned i {
+  color: #e05e08;
+}
+
+
+.editor-stats{
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+}
+#search-count,
+.word-count{
+    padding: 5px;
+    margin-right: 5px;
+}
+.read-time{
+  padding: 5px;
+    margin-right: 5px;
+
+}
+

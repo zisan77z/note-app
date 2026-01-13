@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Resizable Sidebar Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>My Notes</h2>
+        <div class="create-btns">
+          <button class="folder-create-btn hdr-btn" title="Create folder" data-type="folder">📂</button>
+          <button class="file-create-btn hdr-btn" title="Create File" data-type="file">🗒️</button>
+          <button class="create-btn hdr-btn" title="Create note" data-type="note">📝</button>
+        </div>
+      </div>
+      <archived class="archive-area">
+        <div class="archive-header">📦 Archived Notes <span class="toggle-btn">▼</span></div>
+        <div class="archive-list" style="display:none;"></div>
+      </archived>
+
+      <!-- SEARCH BOX (NEW) -->
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search notes..." />
+      </div>
+
+      <div class="notes-list">
+        <!-- 📁 FOLDER SYSTEM START -->
+        <div class="folder" data-id="id1">
+          <div class="folder-header">
+            <i class="fas fa-folder"></i>
+            <span>Programming</span>
+          </div>
+
+          <div class="folder-children">
+
+            <div class="folder">
+              <div class="folder-header">
+                <i class="fas fa-folder"></i>
+                <span>JavaScript</span>
+              </div>
+            </div>
+
+            <div class="note-item">
+              <span>Closures</span>
+            </div>
+
+          </div>
+        </div>
+        <!-- 📁 FOLDER SYSTEM END -->
+      </div>
+    </div>
+
+
+    <div class="text-area">
+      <div class="toolbar">
+        <button type="button" class="bold-btn"><b>B</b></button>
+        <button type="button" class="italic-btn"><i>I</i></button>
+        <button type="button" class="underline-btn"><u>U</u></button>
+
+        <select class="font-size-selector">
+          <option value="12px">12</option>
+          <option value="14px">14</option>
+          <option value="16px" selected>16</option>
+          <option value="18px">18</option>
+          <option value="20px">20</option>
+        </select>
+
+        <input type="color" class="font-color-picker">
+
+        <button type="button" class="ul-btn">• List</button>
+        <button type="button" class="ol-btn">1. List</button>
+        <button type="button" class="link-btn">🔗 Link</button>
+
+        <!-- Horizontal Alignment -->
+        <button type="button" class="align-left" title="Align Left">⯇</button>
+        <button type="button" class="align-center" title="Align Center">⇆</button>
+        <button type="button" class="align-right" title="Align Right">⯈</button>
+
+        <!-- Vertical Alignment -->
+        <button type="button" class="align-top" title="Page content Top">⇑</button>
+        <button type="button" class="align-middle" title="Page content Middle">⇕</button>
+        <button type="button" class="align-bottom" title="Page content Bottom">⇓</button>
+
+        <button type="button" class="align-start" title="Page content Top">AS</button>
+        <button type="button" class="align-center-h" title="Page content Middle">AC</button>
+        <button type="button" class="align-end" title="Page content Bottom">AE</button>
+      </div>
+
+      <div class="editor" contenteditable="true" data-placeholder="Explain your thougts">
+      </div>
+      <div class="editor-stats">
+        <div id="search-count"></div>
+        <span id="word-count" class="word-count">0 Words  |</span>
+        <span id="read-time" class="read-time">0 min read</span>
+      </div>
+
+    </div>
+
+
+  </div>
+  <!-- MODAL OVERLAY (NEW) -->
+  <div class="modal-overlay"></div>
+
+  <!-- EDIT NOTE MODAL (NEW) -->
+  <div class="edit-modal">
+    <h3>Edit Note</h3>
+
+    <label>Title</label>
+    <input type="text" class="modal-title" placeholder="Note title">
+
+    <label>Tag</label>
+    <input type="text" class="modal-tag" placeholder="e.g. work, personal">
+
+    <div class="modal-actions">
+      <button class="cancel-btn">Cancel</button>
+      <button class="save-btn">Save</button>
+    </div>
+  </div>
+ <script src="s2.js"></script>
+</body>
+
+</html>
